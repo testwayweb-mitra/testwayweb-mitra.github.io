@@ -7,7 +7,7 @@ panggilan asisten toko ke sini benar-benar melewati batas situs: kartu izin peng
 
 Jaringan: `antar_desa`. Front man: `asisten_antar_desa`.
 
-URL publik (target; **placeholder**, sumbernya `../partner.json`):
+URL publik (sumbernya `../partner.json`; origin kedua sudah live):
 
 ```
 https://testwayweb-mitra.github.io/antar_desa
