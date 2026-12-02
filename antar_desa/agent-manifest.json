@@ -1,0 +1,80 @@
+{
+  "brand": "Antar Desa",
+  "networks": [
+    {
+      "name": "antar_desa",
+      "front_man": "asisten_antar_desa",
+      "hocon": "./antar_desa.network.json",
+      "description": "Tanyakan kota tujuan, tarif per kg, estimasi hari dan aturan kiriman, lalu hitung ongkir.",
+      "tags": [
+        "agentified-website",
+        "pasar-terbuka"
+      ],
+      "sample_queries": [
+        "Kota mana saja yang dilayani dan berapa tarif per kg ke Surabaya?",
+        "Berapa ongkir 12 kg ke Bandung?",
+        "Kalau saya kirim 30 kg ke Makassar, bisa?",
+        "Barang cair atau baterai boleh dikirim?",
+        "Bisa diambil kurir di rumah saya di Bekasi hari ini?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://testwayweb3.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Hanya menghubungi situs yang tampil di halaman publik situs ini, dan hanya lewat aksi lokal halaman."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "antar_desa",
+    "front_man": "asisten_antar_desa",
+    "available": false,
+    "reason": "Ini bundle statis; fasad MCP publik butuh host aplikasi."
+  },
+  "theme": {
+    "primary": "#1f6b45"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "antar_desa",
+        "front_man": "asisten_antar_desa",
+        "aliases": [
+          "antar_desa",
+          "asisten_antar_desa"
+        ],
+        "url": "antar_desa"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "quote_shipping"
+    ]
+  }
+}

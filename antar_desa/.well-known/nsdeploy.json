@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "antar_desa",
+      "front_man": "asisten_antar_desa",
+      "aliases": [
+        "antar_desa",
+        "asisten_antar_desa"
+      ],
+      "url": "antar_desa"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

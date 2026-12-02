@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "antar_desa",
+  "front_man": "asisten_antar_desa",
+  "available": false,
+  "reason": "Ini bundle statis; fasad MCP publik butuh host aplikasi."
+}
